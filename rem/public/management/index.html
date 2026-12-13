@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Целосно управување со вашиот имот | REM Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <a class="logo" aria-label="REM">rem</a>
+    <button class="menu-toggle" type="button" aria-label="Мени" aria-expanded="false" aria-controls="navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="navigation" aria-label="Главно мени">
+      <ul>
+        <li class="real-estate">
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="real-estate-menu">Недвижности</button>
+          <ul class="dropdown" id="real-estate-menu">
+            <li><a role="link" tabindex="0">Најди имот</a></li>
+            <li><a role="link" tabindex="0">Понуди имот</a></li>
+          </ul>
+        </li>
+        <li class="management">
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="management-menu" aria-current="page">Менаџирање</button>
+          <ul class="dropdown" id="management-menu">
+            <li><a href="#maintenance">Одржување</a></li>
+            <li><a href="#cleaning">Чистење</a></li>
+            <li><a href="#renovation">Реновирање</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" role="link" tabindex="0">За нас</a></li>
+      </ul>
+    </nav>
+    <button class="start" type="button">Започни</button>
+  </header>
+
+  <main>
+    <section class="intro" id="about">
+      <h1>Целосно управување<br> со вашиот имот</h1>
+      <p>Ослободете се од секојдневните оперативни обврски со REM Management. Од темелно
+        <br>реновирање и техничко одржување до професионално чистење, се грижиме за сѐ на едно
+        <br>место, за вашиот имот да ја зачува и зголеми својата вредност.</p>
+    </section>
+
+    <section class="services" id="services" aria-label="Услуги">
+      <article class="service" id="maintenance" tabindex="-1" aria-labelledby="maintenance-title">
+        <img src="assets/maintenance.jpg" width="736" height="736" alt="Мајстор со индустриска правосмукалка во стан" fetchpriority="high">
+        <div class="description">
+          <h2 id="maintenance-title">Одржување</h2>
+          <p>Редовна грижа и техничко<br> одржување за вашиот имот, со<br> брза и сигурна поддршка.</p>
+        </div>
+        <button class="learn" type="button" aria-label="Дознај повеќе за одржување">Дознај повеќе</button>
+      </article>
+      <article class="service" id="cleaning" tabindex="-1" aria-labelledby="cleaning-title">
+        <img src="assets/cleaning.jpg" width="473" height="673" alt="Чистење на внатрешни скали" loading="lazy">
+        <div class="description">
+          <h2 id="cleaning-title">Чистење</h2>
+          <p>Професионално чистење за<br> чист, уреден и пријатен<br> простор во секое време.</p>
+        </div>
+        <button class="learn" type="button" aria-label="Дознај повеќе за чистење">Дознај повеќе</button>
+      </article>
+      <article class="service" id="renovation" tabindex="-1" aria-labelledby="renovation-title">
+        <img src="assets/renovation.jpg" width="736" height="1103" alt="Избор на материјали и рачки врз архитектонски план" loading="lazy">
+        <div class="description">
+          <h2 id="renovation-title">Реновирање</h2>
+          <p>Модернизација и подобрување на<br> просторот со решенија<br> приспособени на вашите потреби.</p>
+        </div>
+        <button class="learn" type="button" aria-label="Дознај повеќе за реновирање">Дознај повеќе</button>
+      </article>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title">Често поставувани<br> прашања</h2>
+        <p>Ако имате прашања што сакате да ги поставите,<br> ние ќе ви одговориме на сите.</p>
+      </div>
+      <div class="questions">
+        <details name="faq" open>
+          <summary>Што сѐ опфаќа целосното управување со имот во REM?</summary>
+          <p>Целосното управување значи дека ние ја преземаме секоја обврска наместо вас — од подготовка на просторот и селекција на проверени закупци или гости, до редовно чистење, техничко одржување, плаќање сметки и тековна комуникација. Вие добивате редовни извештаи и сигурен приход, без никаков секојдневен ангажман.</p>
+        </details>
+        <details name="faq">
+          <summary>На кои локации работи REM?</summary>
+          <p>За да проверите дали услугата е достапна за вашиот имот, наведете ги градот и населбата во вашето барање до REM.</p>
+        </details>
+        <details name="faq">
+          <summary>Како се формираат цените и провизиите за<br> вашите услуги?</summary>
+          <p>За понуда наведете ја големината на имотот, неговата состојба, кои услуги ви се потребни и колку често.</p>
+        </details>
+        <details name="faq">
+          <summary>Какви дополнителни услуги нудите покрај<br> посредувањето и менаџментот?</summary>
+          <p>Може да изберете редовно техничко одржување, професионално чистење или реновирање на просторот.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="sitemap">
+      <div class="brand">
+        <a class="logo">rem</a>
+        <p lang="en">More Comfortable.<br>More Classy.</p>
+      </div>
+      <div>
+        <a>Дома</a>
+        <a>За нас</a>
+        <a>Услуги</a>
+        <a>Контакт</a>
+      </div>
+      <div>
+        <a>Недвижности</a>
+        <a>Имот за краток<br>престој</a>
+        <a>Имот за долг<br>престој</a>
+        <a>Купопродажба<br>на имот</a>
+      </div>
+      <div>
+        <a>Менаџирање</a>
+        <a href="#renovation">Реновирање</a>
+        <a href="#cleaning">Чистење</a>
+        <a href="#maintenance">Одржување</a>
+        <a>Други услуги</a>
+      </div>
+    </div>
+    <div class="legal" lang="en">
+      <span>© <span class="year">2022</span> rem. All rights reserved</span>
+      <a>Terms of Service</a>
+      <a>Privacy Policy</a>
+      <a>Cookie Policy</a>
+      <a>Partners</a>
+    </div>
+  </footer>
+
+</body>
+</html>
