@@ -295,57 +295,6 @@ if (reducedMotion.matches || !('IntersectionObserver' in window)) {
 }
 reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) finishCounters(); });
 
-// Ease desktop wheel scrolling. Keep touch, keyboard, nested scrolling, and zoom native.
-let scrollFrame = 0;
-let scrollTarget = 0;
-let scrollPosition = 0;
-let previousFrame = 0;
-let lastWrittenScroll = 0;
-const desktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-function stopSmoothScroll() {
-  cancelAnimationFrame(scrollFrame);
-  scrollFrame = 0;
-}
-function easeWheel(now) {
-  const elapsed = Math.min(40, now - previousFrame);
-  previousFrame = now;
-  const remaining = scrollTarget - scrollPosition;
-  if (Math.abs(remaining) < .8) {
-    window.scrollTo({ top: scrollTarget, behavior: 'instant' });
-    scrollFrame = 0;
-    return;
-  }
-  scrollPosition += remaining * (1 - Math.exp(-elapsed / 85));
-  window.scrollTo({ top: scrollPosition, behavior: 'instant' });
-  lastWrittenScroll = window.scrollY;
-  scrollFrame = requestAnimationFrame(easeWheel);
-}
-window.addEventListener('wheel', event => {
-  if (reducedMotion.matches || !desktopPointer.matches || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
-  if (document.body.classList.contains('dialog-open')) return;
-  for (let element = event.target instanceof Element ? event.target : null; element && element !== document.body; element = element.parentElement) {
-    if (element.matches('input, textarea, select, [contenteditable="true"]')) return;
-    const overflow = getComputedStyle(element).overflowY;
-    if (/(auto|scroll)/.test(overflow) && element.scrollHeight > element.clientHeight) return;
-  }
-  const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-  if ((window.scrollY <= 0 && event.deltaY < 0) || (window.scrollY >= maxScroll && event.deltaY > 0)) return;
-  const delta = event.deltaY * (event.deltaMode === 1 ? 20 : event.deltaMode === 2 ? innerHeight : 1);
-  scrollTarget = Math.min(maxScroll, Math.max(0, (scrollFrame ? scrollTarget : window.scrollY) + delta));
-  event.preventDefault();
-  if (!scrollFrame) {
-    previousFrame = performance.now();
-    scrollPosition = window.scrollY;
-    lastWrittenScroll = window.scrollY;
-    scrollFrame = requestAnimationFrame(easeWheel);
-  }
-}, { passive: false });
-window.addEventListener('scroll', () => {
-  if (scrollFrame && Math.abs(window.scrollY - lastWrittenScroll) > 3) stopSmoothScroll();
-}, { passive: true });
-['pointerdown', 'touchstart', 'keydown', 'resize', 'hashchange', 'pagehide'].forEach(type => window.addEventListener(type, stopSmoothScroll, { passive: true }));
-reducedMotion.addEventListener('change', stopSmoothScroll);
-
 // Animate the native details height in both directions, including rapid reversals.
 const answers = $$('.faq details');
 const faqStates = new Map(answers.map(answer => [answer, { open: answer.open, animation: null, textAnimation: null }]));

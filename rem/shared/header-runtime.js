@@ -16,7 +16,9 @@ class SiteHeader extends HTMLElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = template;
     const header = root.querySelector('.header');
-    header.dataset.theme = this.getAttribute('surface') || 'light';
+    // Keep page contrast stable, including over mixed light/dark catalogue columns.
+    const propertiesPage = location.pathname.endsWith('/properties.html');
+    header.dataset.theme = propertiesPage ? 'dark' : 'light';
     const navigation = root.querySelector('.navigation');
     const mobile = root.querySelector('.mobile-toggle');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,7 +38,7 @@ class SiteHeader extends HTMLElement {
       if (expanded && !keyboard) return;
       const panel = menu(trigger);
       panel.hidden = false; panel.inert = false; trigger.setAttribute('aria-expanded','true');
-      if (!reduced.matches) panel.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});
+      if (!reduced.matches) panel.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'});
       if (keyboard) panel.querySelector('a,button')?.focus();
     }
     triggers.forEach(trigger => {
@@ -58,26 +60,8 @@ class SiteHeader extends HTMLElement {
       });
     };
     document.addEventListener('pointermove',pointer,{passive:true});
-    let frame;
-    const theme = () => {
-      frame=0;
-      const y=Math.min(innerHeight-1,this.getBoundingClientRect().bottom+1);
-      const tones=[innerWidth*.2,innerWidth*.5,innerWidth*.8].map(x=>{
-        for(const node of document.elementsFromPoint(x,y)) {
-          if(node===this || node.closest('rem-site-header')) continue;
-          const c=getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
-          if(c && (c.length<4 || Number(c[3])>.8)) return .2126*Number(c[0])+.7152*Number(c[1])+.0722*Number(c[2])>145 ? 'light':'dark';
-        }
-        return this.getAttribute('surface') || 'light';
-      });
-      header.dataset.theme=tones.filter(t=>t==='light').length>=2?'light':'dark';
-      this.style.backgroundColor=header.dataset.theme==='dark'?'#02042a':'#fff';
-    };
-    const scroll=()=>{if(!frame)frame=requestAnimationFrame(theme);};
-    window.addEventListener('scroll',scroll,{passive:true});
-    window.addEventListener('resize',scroll,{passive:true});
     locale().then(api=>api.registerRoot(root));
-    this.cleanup=()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('focusin',outside);document.removeEventListener('pointermove',pointer);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll);cancelAnimationFrame(frame);};
+    this.cleanup=()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('focusin',outside);document.removeEventListener('pointermove',pointer);};
   }
   disconnectedCallback(){this.cleanup?.();}
 }

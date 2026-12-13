@@ -14,6 +14,8 @@
   <script src="/homepage/config.js" defer></script>
   <script src="/homepage/i18n.js" defer></script>
   <script src="/homepage/app.js" defer></script>
+  <script src="/shared/motion.js" defer></script>
+  <link rel="stylesheet" href="/shared/footer.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Прескокни до содржината</a>
@@ -39,10 +41,7 @@
         </div>
       </div>
       <div class="nav-group">
-        <button class="nav-trigger nav-about" data-glass-edge type="button" aria-expanded="false" aria-controls="about-menu">За нас</button>
-        <div class="dropdown" id="about-menu" hidden inert data-glass-edge>
-          <a data-glass-edge data-route="about" href="#about">Повеќе за нас</a>
-        </div>
+        <a class="nav-about" data-glass-edge data-route="about" href="./about.html">За нас</a>
       </div>
     </nav>
     <div class="nav-actions">

@@ -36,20 +36,29 @@ the same pages, and the EN/MK preference is shared across the header controls.
 The original Contact form still reports that it has no submission backend;
 no message is falsely reported as sent.
 
-## Design boundaries
+## Shared design
 
-- The original Properties stylesheet and 21-item apartment catalogue are unchanged.
-- The Contact/About stylesheets and page layouts are unchanged; only navigation
-  URLs and a portable image path are adjusted in their body components.
-- The Management main content, footer markup, assets, animations and stylesheet
-  are unchanged. Only obsolete header handlers are replaced with the shared header.
-- The shared header uses Shadow DOM to prevent either page's CSS from affecting
-  the other. `scripts/build-header.mjs` derives its markup and scoped styles from
-  the homepage header, preserving its glass, dropdowns, mobile menu and EN/MK control.
-- The six featured homepage examples retain their own names, photos and facts on
-  detail pages, using the existing product layout. They do not replace or rename
-  the colleagues’ catalogue. Their records are in `rem/src/featured-apartments.js`.
-- Homepage assets/scripts are isolated under `rem/public/homepage/`.
+The homepage is the visual reference. Each page keeps its existing grid, section
+order, content and catalogue. Shared polish lives in
+`rem/public/shared/design.css`: Manrope, the cream/navy/pink palette, rounded
+cards, form controls, buttons, shadows and hover transitions.
+
+`scripts/build-header.mjs` derives the shared glass header from the homepage
+markup and stylesheet. Shadow DOM isolates it from page styles, and the header
+blurs the content beneath a constant clear surface. Properties uses a dark
+header with fixed white labels; other inner pages use fixed black labels. About
+is a direct navigation link, and dropdowns have their own readable surfaces. Management uses a compact content scale, and the contact
+form uses frosted glass with translucent fields. Shared compact footer styling
+is in `rem/public/shared/footer.css`.
+
+All six pages load `rem/public/shared/motion.js`, using the homepage's wheel
+distance and easing. Touch, keyboard, zoom, form controls and nested scroll areas
+remain native. The same module supplies subtle entrances on the inner pages;
+Management keeps its image panning. Reduced-motion preferences are respected.
+
+Homepage assets and its section animations remain under `rem/public/homepage/`.
+The six featured properties retain their records in
+`rem/src/featured-apartments.js`; the original 21-item catalogue is preserved.
 
 ## Check
 
@@ -59,6 +68,8 @@ With the production preview running:
 npm test
 ```
 
-Tests compare colleague-owned styles/data and page bodies to their original Git
-branches and exercise the full navigation flow at 320, 390 and 1440px. They do
+Tests compare original base styles/data and page bodies to their original Git
+branches, exercise navigation, and verify header geometry, shared fonts and
+overflow at 320, 390, 768 and 1440px. They also check equal wheel travel on all
+six pages and unobscured Management deep links. They do
 not submit forms or send messages. To test another deployment, set `REM_TEST_URL`.

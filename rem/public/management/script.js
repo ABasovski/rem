@@ -1,44 +1,4 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-// Use the same easing for wheel input throughout the page. Touch stays native.
-let smoothScroll;
-function configureScrolling() {
-  smoothScroll?.destroy();
-  smoothScroll = null;
-  if (!reducedMotion.matches && window.Lenis) {
-    smoothScroll = new Lenis({ autoRaf: true, lerp: .11, allowNestedScroll: true });
-  }
-}
-configureScrolling();
-reducedMotion.addEventListener("change", configureScrolling);
-
-// Keep real fragment links for deep links, history and modified clicks.
-document.addEventListener("click", event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (!link || !smoothScroll || event.defaultPrevented || event.button !== 0 ||
-      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const card = document.getElementById(link.hash.slice(1));
-  if (!card) return;
-
-  event.preventDefault();
-  // Sync to the actual position even if a previous scroll is still settling.
-  smoothScroll.reset();
-  if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-  const distance = Math.abs(card.getBoundingClientRect().top);
-  smoothScroll.scrollTo(card, {
-    duration: .55 + Math.min(.65, distance / 4000),
-    easing: t => (1 - Math.cos(Math.PI * t)) / 2,
-    onComplete: () => card.focus({ preventScroll: true })
-  });
-});
-
-// Let history and keyboard navigation interrupt any in-progress animation.
-window.addEventListener("popstate", () => smoothScroll?.reset());
-document.addEventListener("keydown", event => {
-  if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Tab"].includes(event.key)) {
-    smoothScroll?.reset();
-  }
-});
-
 // Browsers without CSS view timelines use the same per-card progress.
 if (!CSS.supports("animation-timeline: view()")) {
   const pan = matchMedia("(min-width: 640px) and (prefers-reduced-motion: no-preference)");
@@ -69,18 +29,3 @@ if (!CSS.supports("animation-timeline: view()")) {
 document.querySelectorAll(".year").forEach(year => {
   year.textContent = new Date().getFullYear();
 });
-
-// Fade the cards and questions in as they scroll into view.
-if ("IntersectionObserver" in window && !reducedMotion.matches) {
-  const reveal = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      reveal.unobserve(entry.target);
-    });
-  }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".service, .faq").forEach(element => {
-    element.classList.add("reveal");
-    reveal.observe(element);
-  });
-}

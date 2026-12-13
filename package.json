@@ -9,7 +9,7 @@
     "dev": "node scripts/build-header.mjs && npm --workspace rem run dev -- --host 0.0.0.0 --port 4173",
     "build": "node scripts/build-header.mjs && npm --workspace rem run build",
     "preview": "npm --workspace rem run preview -- --host 0.0.0.0 --port 4173 --strictPort",
-    "test": "node tests/integration.cjs"
+    "test": "node tests/integration.cjs && node tests/design-consistency.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

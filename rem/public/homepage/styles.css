@@ -743,3 +743,8 @@ html { scroll-padding-top: calc(var(--header-height) + 16px); }
   .header .language-toggle { transition: none; }
   .header .language-toggle:active { transform: none; }
 }
+
+/* About is a direct navigation link. */
+.header .nav-about { position:relative;isolation:isolate;display:flex;align-items:center;white-space:nowrap;padding:8px 12px;border:1px solid transparent;border-radius:30px;color:var(--header-ink); }
+.header .nav-about:hover,.header .nav-about:focus-visible { border-color:currentColor; }
+@media(max-width:767px){.header .nav-about{padding:11px 14px;font-size:15px;}}
