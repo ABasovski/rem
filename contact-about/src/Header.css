@@ -1,0 +1,284 @@
+/* TRANSPARENT LIQUID GLASS HEADER */
+
+header.glass-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 75px;
+  padding: 0 5% 0 3%;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  font-family: "Manrope Variable", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+
+  color: white;
+}
+
+/* LOGO */
+
+.glass-bar .logo {
+  font-size: 36px;
+  font-weight: 800;
+  font-family: "Manrope Variable", sans-serif;
+  letter-spacing: -1px;
+  margin-right: 4vw;
+  color: white;
+  text-decoration: none;
+}
+
+/* NAVIGATION */
+
+.glass-bar nav {
+  display: flex;
+  align-items: center;
+  gap: 2.5vw;
+}
+
+.glass-bar a {
+  text-decoration: none;
+}
+
+.glass-bar details {
+  position: relative;
+}
+
+.glass-bar summary,
+.glass-bar nav > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+
+  color: white;
+  background: transparent;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition: background .25s ease,
+              border-color .25s ease;
+}
+
+.glass-bar summary {
+  list-style: none;
+}
+
+.glass-bar summary::-webkit-details-marker {
+  display: none;
+}
+
+/* DROPDOWN ARROWS */
+
+.glass-bar summary::after {
+  content: "";
+  display: inline-block;
+
+  width: 6px;
+  height: 6px;
+  margin: 0 0 3px 0;
+
+  border-right: 1.5px solid white;
+  border-bottom: 1.5px solid white;
+
+  transform: rotate(45deg);
+  transition: transform .25s ease;
+}
+
+.glass-bar details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+/* NAVIGATION HOVER */
+
+.glass-bar summary:hover,
+.glass-bar nav > a:hover,
+.glass-bar details[open] summary {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* TRANSPARENT DROPDOWNS */
+
+.glass-bar details div {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  width: max-content;
+  min-width: 220px;
+  padding: 10px;
+
+  background: rgba(15, 25, 50, 0.65);
+
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* DROPDOWN LINKS */
+
+.glass-bar details div a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  padding: 13px 16px;
+  border-radius: 12px;
+
+  font-size: 15px;
+  font-weight: 500;
+  color: white;
+
+  transition: background .2s ease;
+}
+
+.glass-bar details div a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.glass-bar details div a svg {
+  opacity: .7;
+  transition: transform .2s ease;
+}
+
+.glass-bar details div a:hover svg {
+  transform: translateX(4px);
+}
+
+/* ЗАПОЧНИ BUTTON */
+
+.glass-bar .start {
+  margin-left: auto;
+  padding: 9px 22px;
+
+  background: white;
+  color: #123047;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  border: none;
+  border-radius: 50px;
+
+  transition: all .25s ease;
+}
+
+.glass-bar .start:hover {
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-2px);
+}
+
+/* EXTEND BACKGROUND BEHIND THE HEADER */
+
+.glass-bar + .contact-page {
+  margin-top: -75px;
+  padding-top: calc(75px + 4.5vw);
+  min-height: 100vh;
+}
+
+/* ABOUT PAGE - DARK TEXT ON LIGHT BACKGROUND */
+
+.glass-bar:has(+ .about-page) {
+  background: rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(3, 5, 42, 0.08);
+}
+
+.glass-bar:has(+ .about-page) .logo,
+.glass-bar:has(+ .about-page) summary,
+.glass-bar:has(+ .about-page) nav > a {
+  color: #03052a;
+}
+
+.glass-bar:has(+ .about-page) summary::after {
+  border-color: #03052a;
+}
+
+.glass-bar:has(+ .about-page) .start {
+  background: #03052a;
+  color: white;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+
+  header.glass-bar {
+    flex-wrap: wrap;
+    min-height: 110px;
+    padding: 12px 5%;
+    gap: 8px;
+  }
+
+  .glass-bar .logo {
+    font-size: 30px;
+  }
+
+  .glass-bar nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    position: relative;
+  }
+
+  .glass-bar summary,
+  .glass-bar nav > a {
+    font-size: clamp(11px, 3.2vw, 14px);
+    padding: 8px 4px;
+    gap: 6px;
+  }
+
+  .glass-bar .start {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+
+  .glass-bar details {
+    position: static;
+  }
+
+  .glass-bar details div {
+    top: calc(100% + 15px);
+    left: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .glass-bar details div a {
+    font-size: 14px;
+  }
+
+  .glass-bar + .contact-page {
+    margin-top: -110px;
+    padding-top: 145px;
+  }
+
+}
