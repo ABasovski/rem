@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer>
       <section id="about">
-        <a className="logo" href="#/contact" aria-label="rem">
+        <a className="logo" href="./index.html" aria-label="rem">
           <svg viewBox="0 0 80 44" aria-hidden="true">
             <text x="0" y="35" fontFamily="Arial, sans-serif" fontSize="44" fontWeight="700" fill="currentColor">rem</text>
           </svg>
@@ -12,8 +12,8 @@ export default function Footer() {
         <p lang="en">More Comfortable.<br />More Classy.</p>
       </section>
       <nav aria-label="Подножје">
-        <section><h3><a href="#/contact">Дома</a></h3>
-          <a href="#/about">За нас</a><a href="#/contact/form">Услуги</a><a href="#/contact/form">Контакт</a>
+        <section><h3><a href="./index.html">Дома</a></h3>
+          <a href="./about.html">За нас</a><a href="./management/index.html">Услуги</a><a href="./contact.html#form-title">Контакт</a>
         </section>
         <section id="properties"><h3>Недвижности</h3>
           <span>Имот за краток престој</span><span>Имот за долг престој</span><span>Купопродажба на имот</span>

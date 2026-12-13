@@ -9,7 +9,7 @@ export default function Contact() {
 
   return (
     <main className="contact-page">
-      <img className="scene" src="/house.webp" alt="" />
+      <img className="scene" src="./house.webp" alt="" />
       <h1>Стапете во контакт</h1>
       <p>Ќе ни биде драго да<br />ни пишете!</p>
       <form onSubmit={submit} aria-labelledby="form-title">

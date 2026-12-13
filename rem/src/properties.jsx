@@ -18,13 +18,13 @@ const statistics = [
   ['100%', 'Сопственици што ни го доверија имотот'],
 ];
 
-export const listingUrl = './index.html';
+export const listingUrl = './properties.html';
 
 export function listingHref(query) {
-  return query.size ? listingUrl + '?' + query : listingUrl;
+  return query.size ? (query.has('apartment') ? './property.html' : listingUrl) + '?' + query : listingUrl;
 }
 
-function Photo({ tile, sheet = 'apartments', label }) {
+function Photo({ tile, sheet = 'apartments', label, image }) {
   const [columns, rows] = sheet === 'apartments' ? [4, 3] : [2, 2];
   const x = (tile % columns) * 100 / (columns - 1);
   const y = Math.floor(tile / columns) * 100 / (rows - 1);
@@ -32,7 +32,7 @@ function Photo({ tile, sheet = 'apartments', label }) {
   return (
     <div
       className={'photo ' + sheet}
-      style={{ '--x': x + '%', '--y': y + '%' }}
+      style={{ '--x': x + '%', '--y': y + '%', ...(image ? { backgroundImage: `url(${image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}) }}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
@@ -65,15 +65,15 @@ function ApartmentPhoto({ apartment }) {
 
   return (
     <div className="apartment-photo relative overflow-hidden" ref={frameRef}>
-      <Photo tile={apartment.tile} label={'Илустративна фотографија за ' + apartment.name} />
+      <Photo tile={apartment.tile} image={apartment.image} label={'Илустративна фотографија за ' + apartment.name} />
     </div>
   );
 }
 
-function Facts({ bedrooms, bathrooms, area }) {
+function Facts({ bedrooms, bathrooms, area, rooms }) {
   return (
     <>
-      <span>{bedrooms} {bedrooms === 1 ? 'спална' : 'спални'}</span>
+      <span>{rooms ?? bedrooms} {rooms ? 'соби' : bedrooms === 1 ? 'спална' : 'спални'}</span>
       <span>{bathrooms} {bathrooms === 1 ? 'бања' : 'бањи'}</span>
       <span>{area}m²</span>
     </>

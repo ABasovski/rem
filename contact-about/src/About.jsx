@@ -34,7 +34,7 @@ export default function About() {
         <div className="copy">
           <h2>Кои сме ние?</h2>
           <p>REM е вашиот доверлив партнер за недвижности, кој нуди професионални решенија приспособени на вашите потреби.</p>
-          <a className="contact" href="#/contact/form">Контактирај нè</a>
+          <a className="contact" href="./contact.html#form-title">Контактирај нè</a>
         </div>
       </section>
     </main>

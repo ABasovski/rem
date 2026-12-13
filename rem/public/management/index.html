@@ -7,36 +7,13 @@
   <title>Целосно управување со вашиот имот | REM Management</title>
   <link rel="stylesheet" href="styles.css">
   <script src="assets/vendor/lenis/lenis.min.js" defer></script>
+  <link rel="stylesheet" href="../shared/header-fonts.css">
+  <script src="../shared/header.js" defer></script>
+  <script src="../shared/links.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body id="top">
-  <header class="site-header">
-    <a class="logo" aria-label="REM">rem</a>
-    <button class="menu-toggle" type="button" aria-label="Мени" aria-expanded="false" aria-controls="navigation">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="navigation" aria-label="Главно мени">
-      <ul>
-        <li class="real-estate">
-          <button class="menu-button" type="button" aria-expanded="false" aria-controls="real-estate-menu">Недвижности</button>
-          <ul class="dropdown" id="real-estate-menu">
-            <li><a role="link" tabindex="0">Најди имот</a></li>
-            <li><a role="link" tabindex="0">Понуди имот</a></li>
-          </ul>
-        </li>
-        <li class="management">
-          <button class="menu-button" type="button" aria-expanded="false" aria-controls="management-menu" aria-current="page">Менаџирање</button>
-          <ul class="dropdown" id="management-menu">
-            <li><a href="#maintenance">Одржување</a></li>
-            <li><a href="#cleaning">Чистење</a></li>
-            <li><a href="#renovation">Реновирање</a></li>
-          </ul>
-        </li>
-        <li><a class="nav-link" role="link" tabindex="0">За нас</a></li>
-      </ul>
-    </nav>
-    <button class="start" type="button">Започни</button>
-  </header>
+  <rem-site-header surface="light"></rem-site-header>
 
   <main>
     <section class="intro" id="about">

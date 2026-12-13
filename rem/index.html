@@ -1,13 +1,182 @@
 <!doctype html>
 <html lang="mk">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Разгледајте ги апартманите на REM во Скопје.">
-  <title>Недвижности | REM</title>
+  <meta name="theme-color" content="#02042a">
+  <meta name="description" content="REM — продажба, изнајмување и управување со недвижности. Пронајдете го вашиот вистински дом.">
+  <title>REM — Домот е најважен.</title>
+  <link rel="icon" href="/homepage/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/homepage/assets/manrope-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/homepage/assets/manrope-700.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/homepage/assets/hero.png" as="image">
+  <link rel="stylesheet" href="/homepage/styles.css">
+  <script src="/homepage/config.js" defer></script>
+  <script src="/homepage/i18n.js" defer></script>
+  <script src="/homepage/app.js" defer></script>
 </head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+<body id="top">
+  <a class="skip-link" href="#main">Прескокни до содржината</a>
+
+
+  <header class="header" data-theme="dark">
+    <a class="brand" href="#top" aria-label="REM — Дома">rem</a>
+    <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Отвори навигација"><span></span><span></span></button>
+    <nav class="navigation" id="navigation" aria-label="Главна навигација">
+      <div class="nav-group">
+        <button class="nav-trigger" data-glass-edge type="button" aria-expanded="false" aria-controls="properties-menu">Недвижности <span class="chevron"></span></button>
+        <div class="dropdown" id="properties-menu" hidden inert data-glass-edge>
+          <a data-glass-edge data-route="properties" href="#properties">Најди имот</a>
+          <button data-glass-edge type="button" data-action="offer">Понуди имот</button>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" data-glass-edge type="button" aria-expanded="false" aria-controls="management-menu">Менаџирање <span class="chevron"></span></button>
+        <div class="dropdown" id="management-menu" hidden inert data-glass-edge>
+          <a data-glass-edge data-route="maintenance" href="#services">Одржување</a>
+          <a data-glass-edge data-route="cleaning" href="#services">Чистење</a>
+          <a data-glass-edge data-route="renovation" href="#services">Реновирање</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger nav-about" data-glass-edge type="button" aria-expanded="false" aria-controls="about-menu">За нас</button>
+        <div class="dropdown" id="about-menu" hidden inert data-glass-edge>
+          <a data-glass-edge data-route="about" href="#about">Повеќе за нас</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="get-started" type="button" data-action="contact">Започни</button>
+      <button class="language-toggle" data-glass-edge type="button" aria-label="Switch to English" title="Switch to English"><span lang="en">MK</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-header-surface="dark" aria-labelledby="hero-title">
+
+      <div class="hero-copy">
+        <h1 id="hero-title">Домот е<br>најважен.</h1>
+        <p>Биди спокоен во секое време.<br>Одговорноста е наша.</p>
+        <div class="hero-actions">
+          <a class="glass-button" data-route="properties" href="#properties">Најди имот</a>
+          <button class="glass-button" type="button" data-action="offer">Понуди имот</button>
+        </div>
+      </div>
+      <div class="hero-location"><span>Skopje , Macedonia</span><span>rem.mk</span></div>
+    </section>
+
+    <div class="page-content" data-header-surface="light">
+    <div class="dream-transition">
+    <div class="property-story" data-header-surface="light">
+    <section class="featured" data-header-surface="light" id="properties" aria-labelledby="properties-title">
+      <div class="featured-intro">
+      <div class="section-heading"><p>// Издвоени недвижности</p><h2 id="properties-title">Истражете ги нашите<br>издвоени недвижности</h2></div>
+      </div>
+      <div class="property-grid-wrap">
+      <div class="property-grid">
+        <button class="property-card" type="button" data-property="0" aria-label="Погледни MODERN FAMILY RESIDANCE, 2.700 долари за m²"><img src="/homepage/assets/property-1.webp" width="686" height="678" alt="Спална соба со кремаст кревет и поглед кон градина" loading="lazy"><span class="property-info"><span class="property-name">MODERN FAMILY<br>RESIDANCE</span><span class="property-price">2.700$ M²</span></span><span class="property-features"><span>6 соби</span><span>3 бањи</span><span>135 m2</span></span></button>
+        <button class="property-card" type="button" data-property="1" aria-label="Погледни LUXE APARTMENT, 3.600 долари за m²"><img src="/homepage/assets/property-2.webp" width="704" height="674" alt="Светла луксузна дневна соба со големи прозорци" loading="lazy"><span class="property-info"><span class="property-name">LUXE<br>APARTMENT</span><span class="property-price">3.600 $ M²</span></span><span class="property-features"><span>6 соби</span><span>3 бањи</span><span>135 m2</span></span></button>
+        <button class="property-card" type="button" data-property="2" aria-label="Погледни NEW MODERN HOUSE, 2.300 долари за m²"><img src="/homepage/assets/property-3.webp" width="704" height="694" alt="Модерна дневна соба со заоблен беж кауч" loading="lazy"><span class="property-info"><span class="property-name">NEW MODERN<br>HOUSE</span><span class="property-price">2.300 $ M²</span></span><span class="property-features"><span>6 соби</span><span>3 бањи</span><span>135 m2</span></span></button>
+        <button class="property-card" type="button" data-property="3" aria-label="Погледни MODERN FAMILY RESIDANCE со тераса, 2.700 долари за m²"><img src="/homepage/assets/property-4.webp" width="694" height="688" alt="Пространа тераса со панорамски поглед кон Скопје на зајдисонце" loading="lazy"><span class="property-info"><span class="property-name">MODERN FAMILY<br>RESIDANCE</span><span class="property-price">2.700$ M²</span></span><span class="property-features"><span>6 соби</span><span>3 бањи</span><span>135 m2</span></span></button>
+        <button class="property-card" type="button" data-property="4" aria-label="Погледни MODERN APARTMENT, 3.600 долари за m²"><img src="/homepage/assets/property-5.webp" width="706" height="696" alt="Отворена балконска врата со поглед кон зелените ридови" loading="lazy"><span class="property-info"><span class="property-name">MODERN<br>APARTMENT</span><span class="property-price">3.600 $ M²</span></span><span class="property-features"><span>6 соби</span><span>3 бањи</span><span>135 m2</span></span></button>
+        <button class="property-card" type="button" data-property="5" aria-label="Погледни NEW MODERN HOUSE со поглед, 2.300 долари за m²"><img src="/homepage/assets/property-6.webp" width="710" height="696" alt="Дневна соба со сив кауч и балкон со поглед кон планина" loading="lazy"><span class="property-info"><span class="property-name">NEW MODERN<br>HOUSE</span><span class="property-price">2.300 $ M²</span></span><span class="property-features"><span>6 соби</span><span>3 бањи</span><span>135 m2</span></span></button>
+      </div>
+      </div>
+    </section>
+
+    <section class="stats" data-header-surface="light" aria-label="REM во бројки">
+      <div><strong aria-label="47%"><span data-count="47" aria-hidden="true">47</span><span aria-hidden="true">%</span></strong><p>Имоти под наш<br>менаџмент</p></div>
+      <div><strong aria-label="38%"><span data-count="38" aria-hidden="true">38</span><span aria-hidden="true">%</span></strong><p>Продадени станови<br>побрзо од очекувано</p></div>
+      <div><strong aria-label="77%"><span data-count="77" aria-hidden="true">77</span><span aria-hidden="true">%</span></strong><p>Имоти целосно<br>реновирани од нас</p></div>
+      <div><strong aria-label="100%"><span data-count="100" aria-hidden="true">100</span><span aria-hidden="true">%</span></strong><p>Сопственици што ни<br>го доверија имотот</p></div>
+    </section>
+
+    <section class="about" data-header-surface="light" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Зошто REM?</h2>
+      <div><h3>REM е вашиот центар за управување во светот на недвижностите, кој ги обединува професионалноста, довербата и современиот пристап.</h3><p>продажба, изнајмување и управување со недвижности, приспособени на вашите потреби. Со транспарентна комуникација и посветеност, го правиме секој чекор од процесот поедноставен и посигурен. Нашата цел е да ви помогнеме да го пронајдете вистинскиот простор за живот, работа или инвестиција.</p><button class="contact-button" type="button" data-action="contact">Контактирајте нè</button></div>
+    </section>
+
+    </div>
+    <section class="dream" data-header-surface="dark" aria-labelledby="dream-title"><h2 id="dream-title">Дали сонуваш за твојот<br>вистински дом?</h2><p>Во <strong>REM</strong> сме тука за да го претвориме тој сон во реалност без стрес. Те водиме низ секој чекор од наоѓање на вистинскиот простор што одговара на твојот живот, до целосна правна и техничка сигурност. Твое е само да го замислиш домот, а ние се грижиме да го отклучиш.</p></section>
+
+    </div>
+
+    <section class="services" data-header-surface="dark" id="services" aria-labelledby="services-title">
+      <div class="services-heading"><p>// Издвоени<br>недвижности</p><h2 id="services-title">Услуги за недвижности<br>прилагодени за вас</h2></div>
+      <div class="services-browser">
+        <div class="service-tabs" role="tablist" aria-label="Услуги" aria-orientation="vertical">
+          <button class="service-tab" id="service-tab-1" type="button" role="tab" aria-selected="true" aria-controls="service-panel-1" tabindex="0"><span>Станбени<br>недвижности</span><span class="service-tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" id="service-tab-2" type="button" role="tab" aria-selected="false" aria-controls="service-panel-2" tabindex="-1"><span>Управување<br>со имот</span><span class="service-tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" id="service-tab-3" type="button" role="tab" aria-selected="false" aria-controls="service-panel-3" tabindex="-1"><span>Купопродажба на<br>недвижности</span><span class="service-tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" id="service-tab-4" type="button" role="tab" aria-selected="false" aria-controls="service-panel-4" tabindex="-1"><span>Rent a car<br>service</span><span class="service-tab-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="service-panels">
+          <div class="service-panel" id="service-panel-1" role="tabpanel" aria-labelledby="service-tab-1" tabindex="0">
+            <div class="service-images">
+              <a class="service-image-link" data-route="properties" href="#properties" aria-label="Станбени недвижности — Современа семејна куќа"><img src="/homepage/assets/service-1-1.jpg" width="480" height="640" alt="Современа семејна куќа" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></a>
+              <a class="service-image-link" data-route="properties" href="#properties" aria-label="Станбени недвижности — Модерна станбена зграда"><img src="/homepage/assets/service-1-2.jpg" width="480" height="640" alt="Модерна станбена зграда" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></a>
+              <a class="service-image-link" data-route="properties" href="#properties" aria-label="Станбени недвижности — Куќа опкружена со зеленило"><img src="/homepage/assets/service-1-3.jpg" width="480" height="640" alt="Куќа опкружена со зеленило" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <a class="service-view" data-route="properties" href="#properties">Погледни</a>
+          </div>
+          <div class="service-panel" id="service-panel-2" role="tabpanel" aria-labelledby="service-tab-2" tabindex="0" hidden>
+            <div class="service-images">
+              <a class="service-image-link" data-route="management" href="#faq" aria-label="Управување со имот — Уреден апартман"><img src="/homepage/assets/service-2-1.jpg" width="480" height="640" alt="Уреден апартман" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></a>
+              <a class="service-image-link" data-route="management" href="#faq" aria-label="Управување со имот — Професионално чистење"><img src="/homepage/assets/service-2-2.jpg" width="480" height="640" alt="Професионално чистење" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></a>
+              <a class="service-image-link" data-route="management" href="#faq" aria-label="Управување со имот — Посредување при издавање имот"><img src="/homepage/assets/service-2-3.jpg" width="480" height="640" alt="Посредување при издавање имот" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <a class="service-view" data-route="management" href="#faq">Погледни</a>
+          </div>
+          <div class="service-panel" id="service-panel-3" role="tabpanel" aria-labelledby="service-tab-3" tabindex="0" hidden>
+            <div class="service-images">
+              <a class="service-image-link" data-route="sales" href="#properties" aria-label="Купопродажба на недвижности — Клучеви од нов дом"><img src="/homepage/assets/service-3-1.jpg" width="480" height="640" alt="Клучеви од нов дом" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></a>
+              <a class="service-image-link" data-route="sales" href="#properties" aria-label="Купопродажба на недвижности — Осветлени станбени згради"><img src="/homepage/assets/service-3-2.jpg" width="480" height="640" alt="Осветлени станбени згради" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></a>
+              <a class="service-image-link" data-route="sales" href="#properties" aria-label="Купопродажба на недвижности — Детал од модерна фасада"><img src="/homepage/assets/service-3-3.jpg" width="480" height="640" alt="Детал од модерна фасада" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <a class="service-view" data-route="sales" href="#properties">Погледни</a>
+          </div>
+          <div class="service-panel" id="service-panel-4" role="tabpanel" aria-labelledby="service-tab-4" tabindex="0" hidden>
+            <div class="service-images">
+              <button class="service-image-link" type="button" data-service="Rent a car service" aria-label="Rent a car service — Автомобил на пат низ есенска шума"><img src="/homepage/assets/service-4-1.jpg" width="480" height="640" alt="Автомобил на пат низ есенска шума" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></button>
+              <button class="service-image-link" type="button" data-service="Rent a car service" aria-label="Rent a car service — Црн автомобил за изнајмување"><img src="/homepage/assets/service-4-2.jpg" width="480" height="640" alt="Црн автомобил за изнајмување" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></button>
+              <button class="service-image-link" type="button" data-service="Rent a car service" aria-label="Rent a car service — Бел автомобил на пат"><img src="/homepage/assets/service-4-3.jpg" width="480" height="640" alt="Бел автомобил на пат" loading="lazy"><span class="service-image-arrow" aria-hidden="true">↗</span></button>
+            </div>
+            <button class="service-view" type="button" data-service="Rent a car service">Погледни</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" data-header-surface="light" id="faq" aria-labelledby="faq-title">
+      <div class="faq-intro"><h2 id="faq-title">Често поставувани<br>прашања</h2><p>ако имате прашања што сакате да ги поставите,<br>ние ќе ви одговориме на сите.</p></div>
+      <div class="faq-list">
+        <details open><summary>Што сè опфаќа целосното управување со имот во REM?<span class="plus" aria-hidden="true"></span></summary><p>Целосното управување значи дека ние ја преземаме секоја обврска наместо вас — од подготовка на просторот и селекција на проверени закупци или гости, до редовно чистење, техничко одржување, плаќање сметки и тековна комуникација. Вие добивате редовни извештаи и сигурен приход, без никаков секојдневен ангажман.</p></details>
+        <details><summary>На кои локации работи REM?<span class="plus" aria-hidden="true"></span></summary><p>За достапните локации и недвижности, испратете ни барање со посакуваната локација. Ќе ви помогнеме да ја пронајдете услугата што одговара на вашите потреби.</p></details>
+        <details><summary>Како се формираат цените и провизиите за вашите услуги?<span class="plus" aria-hidden="true"></span></summary><p>Цената зависи од видот на услугата, имотот и обемот на ангажманот. Подгответе барање со вашите потреби за индивидуална понуда.</p></details>
+        <details><summary>Какви дополнителни услуги нудите покрај посредувањето и менаџментот?<span class="plus" aria-hidden="true"></span></summary><p>Покрај посредувањето и управувањето со имот, можете да се информирате за реновирање, чистење, одржување и rent a car услуги.</p></details>
+      </div>
+    </section>
+
+    <div class="ribbon" data-header-surface="dark" aria-hidden="true"><svg viewBox="0 0 1440 354" preserveAspectRatio="none"><defs><linearGradient id="ribbon-gradient"><stop offset="0" stop-color="#020319"/><stop offset=".32" stop-color="#02042a"/><stop offset=".67" stop-color="#3977d8"/><stop offset="1" stop-color="#8fb7ed"/></linearGradient></defs><path fill="url(#ribbon-gradient)" d="M0 0H576a81 81 0 0 1 81 81 81 81 0 0 0 81 81H1440V354H680a59 59 0 0 1-59-59 59 59 0 0 0-59-59H0Z"/></svg></div>
+    <section class="testimonials" data-header-surface="light" id="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">Искуства<br>од клиенти</h2>
+      <div class="review-grid">
+        <div class="rating-card"><strong>4.9</strong><div class="stars" aria-label="5 од 5 ѕвезди">★ ★ ★ ★ ★</div><p>780+ reviews</p></div>
+        <article class="review-card"><p>Имам стан во Центар што го издавам, но со моето работно време едноставно немав капацитет да се занимавам со чистење по секој гостин, предавање клучеви и ситни поправки. Откако го препуштив на тимот на REM, буквално немам ниту еден повик или обврска.</p><div class="review-author"><span class="avatar" aria-hidden="true"></span><div><h3>Владимир Андонов</h3><span class="stars" aria-label="4 од 5 ѕвезди">★ ★ ★ ★ ☆</span></div></div></article>
+        <article class="review-card"><p>Живеам во Германија веќе три години и станот во Карпош ми стоеше празен од страв да не го дадам на погрешни луѓе. REM го презема целиот процес го подготвија просторот, најдоа сериозни закупци и го средија целиот договор. Сега имам сигурен месечен приход и мирна глава, знаејќи дека некој на терен редовно го контролира имотот.</p><div class="review-author"><span class="avatar" aria-hidden="true"></span><div><h3>Марко Јовановски</h3><span class="stars" aria-label="5 од 5 ѕвезди">★ ★ ★ ★ ★</span></div></div></article>
+        <article class="review-card"><p>Најмногу ми значи што во REM сè е на едно место. Кога ми доаѓаат деловни партнери или гости од странство, тие се грижат и за подготовката на апартманот и за rent-a-car превозот од аеродром. Ретко се наоѓа тим што вака детално ја презема одговорноста од почеток до крај.</p><div class="review-author"><span class="avatar" aria-hidden="true"></span><div><h3>Дијана Ставрова</h3><span class="stars" aria-label="4 од 5 ѕвезди">★ ★ ★ ★ ☆</span></div></div></article>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="footer" data-header-surface="dark">
+    <div class="footer-main"><a class="footer-brand" href="#top"><strong>rem</strong><span>More Comfortable.<br>More Classy.</span></a><div class="footer-links"><div><a href="#top">Дома</a><a data-route="about" href="#about">За нас</a><a href="#services">Услуги</a><button type="button" data-action="contact">Контакт</button></div><div><a data-route="properties" href="#properties">Недвижности</a><a data-route="shortStay" href="#properties">Имот за краток<br>престој</a><a data-route="longStay" href="#properties">Имот за долг<br>престој</a><a data-route="sales" href="#properties">Купопродажба<br>на имот</a></div><div><a data-route="management" href="#services">Менаџирање</a><a data-route="renovation" href="#services">Реновирање</a><a data-route="cleaning" href="#services">Чистење</a><a data-route="maintenance" href="#services">Одржување</a><a data-route="otherServices" href="#services">Други услуги</a></div></div></div>
+    <div class="footer-bottom"><p>© 2022 rem. All rights reserved</p><div><button type="button" data-policy="terms">Terms of Service</button><button type="button" data-policy="privacy">Policy service</button><button type="button" data-policy="cookies">Cookie Policy</button><button type="button" data-action="contact">Partners</button></div></div>
+  </footer>
+
+  <dialog class="modal" id="property-dialog" aria-labelledby="property-dialog-title"><button class="modal-close" type="button" aria-label="Затвори">×</button><img class="modal-property-image" id="property-dialog-image" alt=""><div class="modal-content"><p class="eyebrow">// Издвоена недвижност</p><h2 id="property-dialog-title"></h2><p class="modal-price" id="property-dialog-price"></p><p class="modal-features">6 соби <span>3 бањи</span> 135 m²</p><button class="contact-button" id="property-enquiry" type="button">Заинтересиран/а сум</button></div></dialog>
+  <dialog class="modal enquiry-modal" id="contact-dialog" aria-labelledby="contact-title"><button class="modal-close" type="button" aria-label="Затвори">×</button><div class="modal-content"><p class="eyebrow">// Твојот следен чекор</p><h2 id="contact-title">Контактирајте нè</h2><p id="contact-description">Кажете ни каков простор барате.</p><form id="enquiry-form"><label>Име и презиме<input name="name" autocomplete="name" required maxlength="120"></label><label>Е-пошта<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Телефон <span class="optional">(незадолжително)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label><label>Вашето барање<textarea name="message" rows="4" required maxlength="5000"></textarea></label><p class="form-note" id="form-note">Контактот наскоро ќе биде достапен. Дотогаш можете да го подготвите и преземете вашето барање.</p><button class="contact-button" type="submit" id="enquiry-submit">Подготви барање</button><div class="form-result" id="form-result" role="status" hidden><p>Вашето барање е подготвено. Преземете го и зачувајте го за подоцна. Барањето не е испратено.</p><a class="download-enquiry" id="download-enquiry" download="REM-baranje.txt">Преземи барање ↓</a></div></form></div></dialog>
+  <dialog class="modal notice-modal" id="notice-dialog" aria-labelledby="notice-title"><button class="modal-close" type="button" aria-label="Затвори">×</button><div class="modal-content"><p class="eyebrow">rem</p><h2 id="notice-title"></h2><p id="notice-message"></p><button class="contact-button modal-dismiss" type="button">Во ред</button></div></dialog>
 </body>
 </html>

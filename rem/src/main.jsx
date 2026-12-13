@@ -1,10 +1,12 @@
+import Header from '../shared/Header.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { featuredApartments } from './featured-apartments.js';
 import { apartments } from './apartments.js';
 import { ApartmentDetails, Listing, listingHref, listingUrl } from './properties.jsx';
 import '../styles.css';
 
-const aboutApartment = './index.html?apartment=family-suite-limak';
+const aboutApartment = './about.html';
 const propertyLinks = [
   ['short', 'Имот за краток престој'],
   ['long', 'Имот за долг престој'],
@@ -18,7 +20,7 @@ const policyCopy = {
 };
 
 function Wordmark() {
-  return <a className="wordmark" href={listingUrl} aria-label="REM — недвижности">rem</a>;
+  return <a className="wordmark" href="./index.html" aria-label="REM — недвижности">rem</a>;
 }
 
 function PropertyLinks() {
@@ -31,53 +33,6 @@ function ServiceButtons({ onInquiry }) {
   ));
 }
 
-function Header({ aboutHref, onInquiry }) {
-  const nav = useRef(null);
-
-  useEffect(() => {
-    function closeOtherMenus(event) {
-      for (const menu of nav.current.querySelectorAll('details[open]')) {
-        if (!menu.contains(event.target)) menu.open = false;
-      }
-    }
-    document.addEventListener('click', closeOtherMenus);
-    return () => document.removeEventListener('click', closeOtherMenus);
-  }, []);
-
-  function closeOnEscape(event) {
-    if (event.key !== 'Escape') return;
-    const menu = event.target.closest('details[open]');
-    if (!menu) return;
-    menu.open = false;
-    menu.querySelector('summary').focus();
-  }
-
-  return (
-    <header className="header relative z-2 flex items-center bg-navy text-white">
-      <Wordmark />
-      <nav className="primary-nav flex items-center" aria-label="Главно мени" ref={nav} onKeyDown={closeOnEscape}>
-        <details className="nav-menu">
-          <summary className="active">Недвижности</summary>
-          <div className="nav-panel">
-            <a href={listingUrl}>Сите недвижности</a>
-            <PropertyLinks />
-          </div>
-        </details>
-        <details className="nav-menu">
-          <summary>Менаџирање</summary>
-          <div className="nav-panel">
-            <ServiceButtons onInquiry={subject => {
-              nav.current.querySelector('details[open]').open = false;
-              onInquiry(subject);
-            }} />
-          </div>
-        </details>
-        <a className="nav-link" href={aboutHref}>За нас</a>
-      </nav>
-      <button className="start pill ml-auto whitespace-nowrap" type="button" onClick={() => onInquiry('Општо прашање')}>Започни</button>
-    </header>
-  );
-}
 
 function Footer({ onInquiry, onInformation }) {
   return (
@@ -89,9 +44,9 @@ function Footer({ onInquiry, onInformation }) {
         </div>
         <nav className="footer-nav grid" aria-label="Мени во подножјето">
           <div>
-            <a className="footer-title" href={listingUrl}>Дома</a>
-            <a href={aboutApartment + '#about'}>За нас</a>
-            <a href={aboutApartment + '#vehicles'}>Услуги</a>
+            <a className="footer-title" href="./index.html">Дома</a>
+            <a href={aboutApartment}>За нас</a>
+            <a href='./management/index.html'>Услуги</a>
             <button type="button" onClick={() => onInquiry('Општо прашање')}>Контакт</button>
           </div>
           <div>
@@ -163,11 +118,12 @@ function Dialogs({ inquiry, information, onInquiryClose, onInformationClose }) {
 
 const listingQuery = new URLSearchParams(location.search);
 const requestedApartment = listingQuery.get('apartment');
-const apartment = apartments.find(item => item.id === requestedApartment);
+const apartment = [...apartments, ...featuredApartments].find(item => item.id === requestedApartment);
 listingQuery.delete('apartment');
 
 function App() {
-  const [inquiry, setInquiry] = useState(null);
+  const [inquiry] = useState(null);
+  const setInquiry = subject => { location.href = './contact.html?subject=' + encodeURIComponent(subject) + '#form-title'; };
   const [information, setInformation] = useState(null);
 
   useEffect(() => {
@@ -178,7 +134,7 @@ function App() {
   return (
     <>
       <a className="skip-link" href="#main">До содржината</a>
-      <Header aboutHref={apartment ? '#about' : aboutApartment + '#about'} onInquiry={setInquiry} />
+      <Header />
       <main id="main">
         {apartment
           ? <ApartmentDetails apartment={apartment} backUrl={listingHref(listingQuery)} onInquiry={setInquiry} />
