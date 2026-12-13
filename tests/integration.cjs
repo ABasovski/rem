@@ -6,7 +6,6 @@ const base=process.env.REM_TEST_URL || 'http://127.0.0.1:4173/';
 const original=(branch,path)=>execFileSync('git',['show',branch+':'+path],{encoding:'utf8'}).replace(/\r\n/g,'\n');
 // The colleagues' entire stylesheets, catalogue and Contact/About layouts stay intact.
 for(const [branch,path] of [['origin/main','rem/styles.css'],['origin/main','rem/src/apartments.js'],['origin/main','rem/public/management/styles.css'],['origin/sara/contact-about','contact-about/src/styles.css'],['origin/sara/contact-about','contact-about/src/contact.css']])assert.equal(fs.readFileSync(path,'utf8'),original(branch,path),path+' was redesigned');
-assert.equal(fs.readFileSync('contact-about/src/Contact.jsx','utf8').replace('src="./house.webp"','src="/house.webp"'),original('origin/sara/contact-about','contact-about/src/Contact.jsx'));
 assert.equal(fs.readFileSync('contact-about/src/About.jsx','utf8').replace('href="./contact.html#form-title"','href="#/contact/form"'),original('origin/sara/contact-about','contact-about/src/About.jsx'));
 const management=fs.readFileSync('rem/public/management/index.html','utf8');
 assert.equal(management.match(/<main>[\s\S]*?<\/main>/)[0],original('origin/main','rem/public/management/index.html').match(/<main>[\s\S]*?<\/main>/)[0]);

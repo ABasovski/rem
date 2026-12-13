@@ -73,3 +73,35 @@ branches, exercise navigation, and verify header geometry, shared fonts and
 overflow at 320, 390, 768 and 1440px. They also check equal wheel travel on all
 six pages and unobscured Management deep links. They do
 not submit forms or send messages. To test another deployment, set `REM_TEST_URL`.
+
+## Website admin and database
+
+Open `/admin.html` and sign in with the provisioned website administrator account.
+The admin panel has a private enquiries inbox with statuses and internal notes,
+and apartment editing with drafts, publishing/unpublishing and image uploads.
+Published catalogue entries appear without rebuilding the website. The original
+catalogue and six homepage examples are seeded into the database.
+
+Supabase configuration is in `rem/shared/supabase.js`; it contains a **publishable**
+key, never a service-role key or an admin password. Website data is isolated in
+`website_admins`, `website_enquiries`, and `website_apartments`. Row policies limit
+private data and apartment writes to the explicit website-admin allowlist. The
+`website-apartments` storage bucket permits admin uploads up to 5 MB. Public reads
+of apartment rows require `published = true`.
+
+`website_submit_enquiry` is an intentionally public, insert-only RPC with field
+validation, retry deduplication, and a five-per-email hourly limit. Visitors have
+no direct read/insert/update access to the inbox. The form reports success only
+after the database accepts the submission; it does not send an email.
+
+The schema is recorded in `database/website.sql` and initial data in
+`database/website-seed.sql`. These were applied to the existing REM Supabase
+project; the investor portal's roles and tables were not changed. To approve an
+additional existing Auth account, insert its user ID into `website_admins` using
+an authorised database connection. No public account-registration UI is provided.
+
+To run the separate database/admin end-to-end check, set `REM_ADMIN_EMAIL` and
+`REM_ADMIN_PASSWORD` in the environment and run `node tests/admin-flow.cjs`.
+It creates a labelled test enquiry and temporary apartment, verifies privacy,
+uploading and publishing, and removes the temporary apartment/photo afterward.
+The test enquiry can be archived or removed using its unique test email.

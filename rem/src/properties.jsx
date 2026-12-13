@@ -86,21 +86,29 @@ function PropertyCard({ apartment, query }) {
 
   return (
     <a className="property-card block min-w-0 bg-white no-underline" href={listingHref(link)}>
-      <Photo tile={apartment.tile} />
+      <Photo tile={apartment.tile} image={apartment.image} />
       <div className="property-copy">
         <p>Апартман</p>
         <h2>{apartment.name}</h2>
-        <p>{city}</p>
+        {apartment.price != null && <p>{Number(apartment.price).toLocaleString()} €</p>}
+        <p>{apartment.location || city}</p>
         <div className="card-facts flex flex-wrap justify-around"><Facts {...apartment} /></div>
       </div>
     </a>
   );
 }
 
-export function Listing({ initialQuery, missingApartment }) {
+export function Listing({ initialQuery, missingApartment, records = apartments }) {
+  const locationKey = apartment => !apartment.location || /скопје|skopje/i.test(apartment.location) ? 'skopje' : apartment.location;
+  const listingFilters = filters.map(([name, label, options]) => [name, label,
+    name === 'rooms' ? [...new Set([1, 2, 3, ...records.map(record => record.bedrooms)])].sort((a,b) => a-b).map(count => [String(count), `${count} спални`]) :
+    name === 'location' ? [...new Map(records.map(record => [locationKey(record), record.location || city])).entries()] : options
+  ]);
   const [query, setQuery] = useState(() => {
     const validQuery = new URLSearchParams(initialQuery);
     for (const [name, , options] of filters) {
+      if (name === 'rooms' && Number(validQuery.get(name)) >= 1 && Number(validQuery.get(name)) <= 20) continue;
+      if (name === 'location' && (validQuery.get(name) || '').length <= 200) continue;
       if (!options.some(([value]) => value === validQuery.get(name))) validQuery.delete(name);
     }
     if (!Object.hasOwn(stays, validQuery.get('stay'))) validQuery.delete('stay');
@@ -109,8 +117,8 @@ export function Listing({ initialQuery, missingApartment }) {
 
   const rooms = query.get('rooms');
   const stay = query.get('stay');
-  const matches = apartments.filter(apartment =>
-    (!rooms || apartment.bedrooms === Number(rooms)) && (!stay || apartment.stay === stay),
+  const matches = records.filter(apartment =>
+    (!rooms || apartment.bedrooms === Number(rooms)) && (!stay || apartment.stay === stay) && (!query.get('location') || locationKey(apartment) === query.get('location')),
   );
 
   function changeFilter(event) {
@@ -128,7 +136,7 @@ export function Listing({ initialQuery, missingApartment }) {
       <div className="catalog grid min-h-[65vh] bg-navy">
         <aside className="sidebar" aria-label="Филтри за недвижности">
           <form className="filters grid" onSubmit={event => event.preventDefault()}>
-            {filters.map(([name, label, options]) => (
+            {listingFilters.map(([name, label, options]) => (
               <label key={name}>
                 {label}
                 <select name={name} value={query.get(name) ?? ''} onChange={changeFilter}>
@@ -166,7 +174,7 @@ export function ApartmentDetails({ apartment, backUrl, onInquiry }) {
             <ApartmentPhoto apartment={apartment} />
             <div className="apartment-copy">
               <h1 id="apartment-title">{apartment.name}</h1>
-              <p className="location">{city}</p>
+              <p className="location">{apartment.location || city}</p>
               <p className="description">{apartment.description}</p>
               <h2>Карактеристики</h2>
               <div className="detail-facts flex flex-wrap"><Facts {...apartment} /></div>

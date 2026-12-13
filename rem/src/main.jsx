@@ -5,6 +5,7 @@ import { featuredApartments } from './featured-apartments.js';
 import { apartments } from './apartments.js';
 import { ApartmentDetails, Listing, listingHref, listingUrl } from './properties.jsx';
 import '../styles.css';
+import { loadApartments } from '../shared/supabase';
 
 const aboutApartment = './about.html';
 const propertyLinks = [
@@ -118,10 +119,18 @@ function Dialogs({ inquiry, information, onInquiryClose, onInformationClose }) {
 
 const listingQuery = new URLSearchParams(location.search);
 const requestedApartment = listingQuery.get('apartment');
-const apartment = [...apartments, ...featuredApartments].find(item => item.id === requestedApartment);
+
 listingQuery.delete('apartment');
 
 function App() {
+  const [records, setRecords] = useState([...apartments, ...featuredApartments.map(item => ({ ...item, catalog_visible: false }))]);
+  const [catalogError, setCatalogError] = useState(false);
+  const apartment = records.find(item => item.id === requestedApartment);
+  useEffect(() => {
+    let live = true;
+    loadApartments().then(data => { if (live) setRecords(data); }).catch(() => { if (live) setCatalogError(true); });
+    return () => { live = false; };
+  }, []);
   const [inquiry] = useState(null);
   const setInquiry = subject => { location.href = './contact.html?subject=' + encodeURIComponent(subject) + '#form-title'; };
   const [information, setInformation] = useState(null);
@@ -129,16 +138,17 @@ function App() {
   useEffect(() => {
     if (apartment) document.title = apartment.name + ' | REM';
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }, []);
+  }, [apartment?.name]);
 
   return (
     <>
       <a className="skip-link" href="#main">До содржината</a>
       <Header />
       <main id="main">
+        {catalogError && <p role="status" style={{padding:16,background:"#faf6e9"}}>Прикажани се зачуваните апартмани. Новите огласи моментално не се достапни.</p>}
         {apartment
           ? <ApartmentDetails apartment={apartment} backUrl={listingHref(listingQuery)} onInquiry={setInquiry} />
-          : <Listing initialQuery={listingQuery} missingApartment={Boolean(requestedApartment)} />}
+          : <Listing records={records.filter(item => item.catalog_visible !== false)} initialQuery={listingQuery} missingApartment={Boolean(requestedApartment)} />}
       </main>
       <Footer onInquiry={setInquiry} onInformation={setInformation} />
       <Dialogs
