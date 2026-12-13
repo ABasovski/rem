@@ -18,7 +18,9 @@ class SiteHeader extends HTMLElement {
     const header = root.querySelector('.header');
     // Keep page contrast stable, including over mixed light/dark catalogue columns.
     const propertiesPage = location.pathname.endsWith('/properties.html');
-    header.dataset.theme = propertiesPage ? 'dark' : 'light';
+    const contactPage = location.pathname.endsWith('/contact.html');
+    header.dataset.theme = propertiesPage || contactPage ? 'dark' : 'light';
+    if (contactPage) header.dataset.page = 'contact';
     const navigation = root.querySelector('.navigation');
     const mobile = root.querySelector('.mobile-toggle');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');

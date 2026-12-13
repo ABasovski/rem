@@ -171,7 +171,7 @@ body:has(.intro) .questions p { margin-top: 16px; font-family: inherit; }
 
 /* Stable contrast at the top of the catalogue and contact pages. */
 body:has(.catalog) rem-site-header { background: transparent; }
-body:has(.contact-page) rem-site-header { background: #fffefaeb; }
+body:has(.contact-page) rem-site-header { background: transparent; }
 body .service .learn, body #cleaning .learn { background: #c73575; border-color: #dc699b; box-shadow: 0 3px 8px #0003; }
 body .service .learn:hover, body #cleaning .learn:hover { background: #ad2462; }
 

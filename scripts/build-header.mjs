@@ -35,6 +35,7 @@ const clearGlass = `
   box-shadow:0 1px 0 #02042a08;
 }
 .header[data-theme="dark"]{background:#02042ae6}
+.header[data-page="contact"]{background:linear-gradient(110deg,#52616f30,#59677524)}
 .header[data-theme="light"]{--header-ink:#12161d;--header-edge:#12161d88}
 .header .nav-about{position:relative;isolation:isolate;display:flex;align-items:center;white-space:nowrap;padding:8px 12px;border:1px solid transparent;border-radius:30px;color:var(--header-ink)}
 .header .nav-about:hover,.header .nav-about:focus-visible{border-color:currentColor}
